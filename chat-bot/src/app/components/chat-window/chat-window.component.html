@@ -1,0 +1,17 @@
+<div class="chat-container">
+  <!-- Chat header -->
+  <div class="chat-header">
+    <h2>Messenger</h2>
+  </div>
+
+  <!-- Chat messages -->
+  <div class="chat-messages">
+    <div *ngFor="let msg of messages" [ngClass]="{ 'my-message': msg.sender === 'me', 'their-message': msg.sender !== 'me' }">
+      <p>{{ msg.text }}</p>
+      <span class="timestamp">{{ msg.time | date:'shortTime' }}</span>
+    </div>
+  </div>
+
+  <!-- Message input -->
+  <app-message-input (sendMessage)="handleSendMessage($event)"></app-message-input>
+</div>
